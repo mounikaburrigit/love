@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+.container{
+  min-height:100vh;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(
+    135deg,
+    #ff4d6d,
+    #ff758f,
+    #c9184a,
+    #590d22
+  );
+  color:white;
+  padding:20px;
+}
+
+/* Floating Hearts */
+
+.heart{
+  position:fixed;
+  bottom:-100px;
+  z-index:1;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) rotate(0deg);
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* Hero */
+
+.hero{
+  text-align:center;
+  padding-top:60px;
+  position:relative;
+  z-index:10;
+}
+
+.hero h1{
+  font-size:clamp(2rem,6vw,5rem);
+  text-shadow:0 0 20px rgba(255,255,255,.5);
+}
+
+.hero h2{
+  margin-top:15px;
+  font-size:clamp(1rem,3vw,2rem);
+}
+
+.main-heart{
+  font-size:clamp(70px,15vw,160px);
+  margin-top:25px;
+}
+
+/* Timeline */
+
+.timeline{
+  width:100%;
+  margin-top:40px;
+}
+
+.card{
+  width:95%;
+  max-width:950px;
+  margin:30px auto;
+  padding:clamp(20px,4vw,35px);
+
+  background:rgba(255,255,255,.12);
+
+  backdrop-filter:blur(15px);
+
+  border-radius:25px;
+
+  box-shadow:
+  0 0 30px rgba(255,255,255,.15);
+
+  position:relative;
+  z-index:10;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  transition:.4s;
+}
+
+.card h2{
+  font-size:clamp(1.3rem,4vw,2rem);
+  margin-bottom:15px;
+}
+
+.card p{
+  white-space:pre-line;
+  line-height:2;
+  font-size:clamp(.95rem,2vw,1.15rem);
+}
+
+/* Final */
+
+.final{
+  text-align:center;
+  padding:80px 15px;
+  position:relative;
+  z-index:10;
+}
+
+.final h1{
+  font-size:clamp(2rem,5vw,4rem);
+  margin-bottom:20px;
+}
+
+.final h2{
+  margin:15px 0;
+  font-size:clamp(1.1rem,3vw,2rem);
+}
+
+.final p{
+  font-size:clamp(1rem,3vw,1.4rem);
+  line-height:2.2;
+}
+
+/* Sparkles */
+
+.sparkle{
+  position:fixed;
+  color:white;
+  opacity:.7;
+  z-index:1;
+  animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+  0%{
+    opacity:.2;
+  }
+
+  50%{
+    opacity:1;
+  }
+
+  100%{
+    opacity:.2;
+  }
+}
+
+/* Mobile */
+
+@media (max-width:768px){
+
+  .container{
+    padding:12px;
+  }
+
+  .hero{
+    padding-top:40px;
+  }
+
+  .card{
+    width:100%;
+    border-radius:18px;
+  }
+
+  .card p{
+    line-height:1.8;
+  }
+
+  .final{
+    padding:60px 10px;
+  }
+}
